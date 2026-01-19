@@ -1,0 +1,715 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Nairobi Securities Exchange(NSE 2024) Data Analytics Using R</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2def783e-5f9e-808e-a553-f3033c18309a" class="page sans"><header><img class="page-cover-image" src="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/Worst_Companies_to_Invest_in_Kenya_2025__NSE_Shares_to_Avoid.jpeg" style="object-position:center 56.57%"/><h1 class="page-title" dir="auto">Nairobi Securities Exchange(NSE 2024) Data Analytics Using R</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><hr id="2def783e-5f9e-8014-9e27-d1938bb5cd61"/></div><div style="display:contents" dir="auto"><p id="2def783e-5f9e-8041-9421-de473cb3caf9" class="">The <strong>Nairobi Securities Exchange (NSE)</strong> is the principal stock exchange in Kenya, providing a platform for the trading of equities, bonds, and other financial instruments. </p></div><div style="display:contents" dir="auto"><p id="2def783e-5f9e-8086-b426-e0462bed7f2c" class="">Analyzing <strong>historical NSE data</strong> is important because it enables investors, analysts, and researchers to:</p></div><div style="display:contents" dir="auto"><ul id="2def783e-5f9e-8001-a992-d6881fa51acb" class="bulleted-list"><li style="list-style-type:disc">Identify <strong>trends and patterns</strong> in stock prices over time</li></ul></div><div style="display:contents" dir="auto"><ul id="2def783e-5f9e-80a8-ba88-fe49a9ba12f5" class="bulleted-list"><li style="list-style-type:disc">Measure <strong>risk and volatility</strong> of different stocks and sectors</li></ul></div><div style="display:contents" dir="auto"><ul id="2def783e-5f9e-80ba-b802-ce997f16e995" class="bulleted-list"><li style="list-style-type:disc">Evaluate <strong>returns and performance</strong> relative to the broader market</li></ul></div><div style="display:contents" dir="auto"><ul id="2def783e-5f9e-80cf-9d8f-eff7d259611d" class="bulleted-list"><li style="list-style-type:disc">Inform <strong>investment and trading decisions</strong> based on empirical evidence</li></ul></div><div style="display:contents" dir="auto"><p id="2def783e-5f9e-8088-8efd-e225ec307b71" class="">The data for this analysis was obtained from <strong>Nairobi Securities Exchange</strong>, which provides daily stock prices, trading volumes, and other market information for all listed companies.</p></div><div style="display:contents" dir="auto"><hr id="2def783e-5f9e-8034-9006-c7f654fd567c"/></div><div style="display:contents" dir="ltr"><figure id="2def783e-5f9e-8085-9e4d-dc2cbce9a0e4" class="image"><a href="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image.png"><img style="width:1426.984375px" src="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="2def783e-5f9e-80a6-ba59-f9e47858f4c4" class="">The first step was to import data into the Rstudio for analysis and familiarize with its structure</p></div><div style="display:contents" dir="ltr"><figure id="2def783e-5f9e-8076-88f7-e2e064b00700" class="image"><a href="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%201.png"><img style="width:1426.984375px" src="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%201.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="2def783e-5f9e-805b-b2c2-d2569ec1b4f1" class="">This is the structure of the NSE Data contain each stock brokers data over the year 2024</p></div><div style="display:contents" dir="auto"><hr id="2def783e-5f9e-809c-b580-ee24616975bb"/></div><div style="display:contents" dir="auto"><h1 id="2def783e-5f9e-80aa-9699-c3ab62457018" class="">1.Analysis Of The Bank Stocks</h1></div><div style="display:contents" dir="auto"><hr id="2def783e-5f9e-80cc-8ac2-e2be617e3c66"/></div><div style="display:contents" dir="ltr"><figure id="2def783e-5f9e-8059-8be8-dd7976897ba3" class="image"><a href="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%202.png"><img style="width:1426.90625px" src="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%202.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2def783e-5f9e-8065-a228-c76bd0163c08" class="image"><a href="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%203.png"><img style="width:1426.953125px" src="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%203.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="2def783e-5f9e-806b-817d-ebb3b39b9c16" class="">I used ggplot to visualize the trends of the prices of bank stocks across the country</p></div><div style="display:contents" dir="ltr"><figure id="2def783e-5f9e-80ce-aab5-eee338169f8f" class="image"><a href="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%204.png"><img style="width:1426.984375px" src="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%204.png"/></a></figure></div><div style="display:contents" dir="auto"><h2 id="2def783e-5f9e-8043-8092-f8677827a5b0" class=""><strong>Potential insights</strong></h2></div><div style="display:contents" dir="auto"><ul id="2def783e-5f9e-802d-96d3-f51cf178545a" class="bulleted-list"><li style="list-style-type:disc"><strong>Investment insights:</strong><div style="display:contents" dir="auto"><ul id="2def783e-5f9e-80ee-9e52-f228a8fd19bb" class="bulleted-list"><li style="list-style-type:circle">High growth: DTK, IMH, KCB — potential for higher returns, but may involve higher risk (volatility).</li></ul></div><div style="display:contents" dir="auto"><ul id="2def783e-5f9e-80e6-8d4d-dedf824fbbca" class="bulleted-list"><li style="list-style-type:circle">Stable/low growth: COOP, ABSA — safer, lower-risk options.</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2def783e-5f9e-801c-ab08-dcfc2b1c84fd" class="bulleted-list"><li style="list-style-type:disc"><strong>Market insight:</strong><div style="display:contents" dir="auto"><ul id="2def783e-5f9e-80f2-a274-c094290ea05d" class="bulleted-list"><li style="list-style-type:circle">Banking sector overall trending <strong>upwards</strong>, aligning with NSE’s 2024 bullish performance.</li></ul></div><div style="display:contents" dir="auto"><ul id="2def783e-5f9e-80a3-aec1-dbaa9da93533" class="bulleted-list"><li style="list-style-type:circle">Mid-year spikes in certain stocks (IMH) indicate <strong>short-term events driving volatility</strong>, useful for traders.</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2def783e-5f9e-80a8-8940-ede8f809ad0e" class="bulleted-list"><li style="list-style-type:disc"><strong>Visualization insight:</strong><div style="display:contents" dir="auto"><ul id="2def783e-5f9e-8035-911f-cb2b8c5eed11" class="bulleted-list"><li style="list-style-type:circle">Stocks with lower absolute prices (HFCK, NBK) are visually near the bottom but should be analyzed using <strong>returns (%)</strong>, not raw price, for fair comparison.</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><hr id="2def783e-5f9e-8086-b3f6-d0a7cc603ae1"/></div><div style="display:contents" dir="auto"><h1 id="2def783e-5f9e-80bd-b6aa-df44f724d573" class="">Analysis For Banks That show a Unique Price Trend</h1></div><div style="display:contents" dir="auto"><h2 id="2def783e-5f9e-8013-84a4-c2056dd584b7" class="">a).I &amp; M Bank Holding Plc</h2></div><div style="display:contents" dir="ltr"><figure id="2def783e-5f9e-8093-b1d9-f22de9daaeb3" class="image"><a href="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%205.png"><img style="width:1426.9375px" src="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%205.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2def783e-5f9e-8076-9769-e0aa9f8fdba0" class="image"><a href="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%206.png"><img style="width:1426.984375px" src="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%206.png"/></a></figure></div><div style="display:contents" dir="auto"><h3 id="2def783e-5f9e-80c6-97ab-cf8201b65135" class="">IMH Stock Price Trends Over the Year</h3></div><div style="display:contents" dir="ltr"><figure id="2def783e-5f9e-8004-b98b-f8ad460de79e" class="image"><a href="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%207.png"><img style="width:1426.984375px" src="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%207.png"/></a></figure></div><div style="display:contents" dir="auto"><h3 id="2def783e-5f9e-80e4-b679-e36bd9815c7d" class="">IMH Daily Returns (%) Over the year</h3></div><div style="display:contents" dir="ltr"><figure id="2def783e-5f9e-807d-aa19-cafd157c7ae3" class="image"><a href="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%208.png"><img style="width:1426.984375px" src="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%208.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="2def783e-5f9e-808f-8ff5-c89fd230acd4" class="">IMH</p></div><div style="display:contents" dir="ltr"><figure id="2def783e-5f9e-8064-b6e1-c9fc25cabadc" class="image"><a href="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%209.png"><img style="width:1426.984375px" src="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%209.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2def783e-5f9e-80bc-b954-c862639543bc" class="image"><a href="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%2010.png"><img style="width:1426.984375px" src="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%2010.png"/></a></figure></div><div style="display:contents" dir="auto"><h3 id="2def783e-5f9e-80e2-86ed-e65309ee8b79" class="">IMH Daily Volatility Over The Year</h3></div><div style="display:contents" dir="ltr"><figure id="2def783e-5f9e-805c-8a30-e9e54ff4692f" class="image"><a href="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%2011.png"><img style="width:1426.984375px" src="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%2011.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="2def783e-5f9e-80b1-beda-cec492164936" class="">IMH Stock Prices With Gains And Losses</p></div><div style="display:contents" dir="ltr"><figure id="2def783e-5f9e-80c4-b1d2-efa1285e0236" class="image"><a href="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%2012.png"><img style="width:1426.984375px" src="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%2012.png"/></a></figure></div><div style="display:contents" dir="auto"><h2 id="2def783e-5f9e-8067-b3a1-e3683a54aeae" class=""><strong>Insights For Investors In IMH</strong></h2></div><div style="display:contents" dir="auto"><ul id="2def783e-5f9e-802a-bf47-ce81e3016e13" class="bulleted-list"><li style="list-style-type:disc"><strong>Risk Considerations:</strong> High volatility implies potential for both substantial gains and losses; investors should carefully assess their risk tolerance.</li></ul></div><div style="display:contents" dir="auto"><ul id="2def783e-5f9e-8035-abe3-e434bb0656ca" class="bulleted-list"><li style="list-style-type:disc"><strong>Trading Opportunities:</strong> Short-term traders may capitalize on IMH’s price swings, whereas long-term investors may need to account for potential drawdowns.</li></ul></div><div style="display:contents" dir="auto"><ul id="2def783e-5f9e-80c0-863e-f2fe1efac324" class="bulleted-list"><li style="list-style-type:disc"><strong>Portfolio Management:</strong> Due to its volatility, IMH should be balanced with lower-risk assets to mitigate overall portfolio risk.</li></ul></div><div style="display:contents" dir="auto"><hr id="2def783e-5f9e-802e-af12-e8e6638bf8b2"/></div><div style="display:contents" dir="auto"><h2 id="2def783e-5f9e-80de-a423-fe2ae140cc10" class="">b).Cooperative Bank plc(COOP)</h2></div><div style="display:contents" dir="auto"><h3 id="2def783e-5f9e-8080-a040-c72993abd758" class="">COOP Stock Price Over the Year</h3></div><div style="display:contents" dir="ltr"><figure id="2def783e-5f9e-807e-9b8e-c0fef632f69a" class="image"><a href="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%2013.png"><img style="width:1426.984375px" src="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%2013.png"/></a></figure></div><div style="display:contents" dir="auto"><h2 id="2def783e-5f9e-8073-a234-f108a1665085" class="">COOP  Daily Volatility Over The years</h2></div><div style="display:contents" dir="auto"><p id="2def783e-5f9e-8016-b2cd-efa5531cd7fe" class="">
+</p></div><div style="display:contents" dir="ltr"><figure id="2def783e-5f9e-80c6-aef4-fad869a87203" class="image"><a href="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%2014.png"><img style="width:1426.984375px" src="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%2014.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2def783e-5f9e-8059-b93e-e86435584bb5" class="image"><a href="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%2015.png"><img style="width:1426.984375px" src="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%2015.png"/></a></figure></div><div style="display:contents" dir="auto"><h2 id="2def783e-5f9e-8084-b871-d4fe3e458b29" class=""><strong>COOP Stock Insight:</strong></h2></div><div style="display:contents" dir="auto"><p id="2def783e-5f9e-8030-b363-e8045ee2e307" class="">COOP exhibits <strong>super high volatility</strong>, indicating that its price experiences large and frequent swings. This suggests <strong>uncertainty about the company’s performance</strong>, sensitivity to market news, or speculative trading activity. While this creates <strong>high-risk exposure</strong> for investors, it may also offer <strong>short-term trading opportunities</strong>. Long-term investors should exercise caution and consider diversification to manage risk.</p></div><div style="display:contents" dir="auto"><hr id="2def783e-5f9e-805b-a897-d6812d3315d1"/></div><div style="display:contents" dir="auto"><h1 id="2def783e-5f9e-80ca-8ba6-f56cc819a49f" class="">2.Energy &amp; Petroleum Stocks</h1></div><div style="display:contents" dir="auto"><ul id="2def783e-5f9e-803d-8a6f-e01d5a56c74f" class="bulleted-list"><li style="list-style-type:disc"><strong>Kenya Power &amp; Lighting Co Ltd (KPLC)</strong> – Electricity distribution</li></ul></div><div style="display:contents" dir="auto"><ul id="2def783e-5f9e-808c-beb8-fb58adea5de9" class="bulleted-list"><li style="list-style-type:disc"><strong>KenGen Co. Ltd (KEGN)</strong> – Electricity generation</li></ul></div><div style="display:contents" dir="auto"><ul id="2def783e-5f9e-8060-967c-c6c3e0824f7c" class="bulleted-list"><li style="list-style-type:disc"><strong>Total Kenya Ltd (TOTL)</strong> – Petroleum &amp; energy products distribution</li></ul></div><div style="display:contents" dir="auto"><ul id="2def783e-5f9e-8085-b31a-d7f79174d5ee" class="bulleted-list"><li style="list-style-type:disc"><strong>Umeme Ltd (UMME)</strong> – Electricity distribution network.</li></ul></div><div style="display:contents" dir="ltr"><figure id="2def783e-5f9e-8057-8705-e92bc792b9a4" class="image"><a href="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%2016.png"><img style="width:1426.96875px" src="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%2016.png"/></a></figure></div><div style="display:contents" dir="auto"><h2 id="2def783e-5f9e-807a-bb56-d5f1dd5abbf4" class="">Energy &amp; Petroleum Stock Prices Over the years</h2></div><div style="display:contents" dir="ltr"><figure id="2def783e-5f9e-8092-b83e-e72b8ef2441b" class="image"><a href="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%2017.png"><img style="width:1426.96875px" src="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%2017.png"/></a></figure></div><div style="display:contents" dir="auto"><h2 id="2def783e-5f9e-800d-a86d-f0c64148fe06" class="">a).Analysis Of KPLC Stocks</h2></div><div style="display:contents" dir="ltr"><figure id="2def783e-5f9e-8088-8c20-d19db127f0f1" class="image"><a href="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%2018.png"><img style="width:1426.96875px" src="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%2018.png"/></a></figure></div><div style="display:contents" dir="auto"><h3 id="2def783e-5f9e-806d-80d6-dad7f0243906" class="">KPLC Market Volatility</h3></div><div style="display:contents" dir="ltr"><figure id="2def783e-5f9e-805c-b1cb-d3369634966f" class="image"><a href="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%2019.png"><img style="width:1427px" src="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%2019.png"/></a></figure></div><div style="display:contents" dir="auto"><h1 id="2def783e-5f9e-8009-b286-d0fc4f583f14" class="">Insights</h1></div><div style="display:contents" dir="auto"><h3 id="2def783e-5f9e-80f3-8a89-dc10bc1035d0" class="">1. Market Sentiment and Speculative Spikes</h3></div><div style="display:contents" dir="auto"><p id="2def783e-5f9e-80ca-a106-d73e3ad7b361" class="">The chart shows a relatively &quot;flat&quot; period for the first half of 2024, followed by aggressive, vertical price spikes toward the end of the year and into 2025.</p></div><div style="display:contents" dir="auto"><ul id="2def783e-5f9e-801e-b799-d2b8dc13f989" class="bulleted-list"><li style="list-style-type:disc"><strong>The &quot;Hocky Stick&quot; Breakout:</strong> The massive spike around November 2024 coincides with a 900% year-on-year rally for KPLC. This was driven by a dramatic turnaround in financial health, including the company returning to profitability (KES 30B in 2024) and the <strong>resumption of dividends</strong> for the first time in years.</li></ul></div><div style="display:contents" dir="auto"><ul id="2def783e-5f9e-8068-b169-cedc71dc455b" class="bulleted-list"><li style="list-style-type:disc"><strong>Volatility as an Indicator of Change:</strong> High volatility often indicates a transition from a &quot;neglected&quot; stock to one that is being actively &quot;discovered&quot; by institutional investors.</li></ul></div><div style="display:contents" dir="auto"><h3 id="2def783e-5f9e-8031-b6cb-c5f28d0c3c77" class="">2.Summary Recommendation</h3></div><div style="display:contents" dir="auto"><p id="2def783e-5f9e-80a8-95a9-d7152e32e5ca" class="">For a long-term investor, this volatility is a sign of <strong>recovery and revaluation</strong>. For a short-term trader, it represents an opportunity to &quot;buy the dips&quot; during currency-driven pullbacks. However, the extreme spikes suggest caution; entering at the peak of those vertical lines carries high risk of a &quot;mean reversion&quot; (the price returning to its average).</p></div><div style="display:contents" dir="auto"><hr id="2def783e-5f9e-8073-a68a-f6357638780b"/></div><div style="display:contents" dir="auto"><h1 id="2def783e-5f9e-8066-92dd-c83b08c56826" class="">3.Agricultural Sector Stocks</h1></div><div style="display:contents" dir="ltr"><table id="2def783e-5f9e-8016-bdf2-f978ea84c917" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="2def783e-5f9e-807b-a8a8-e26b8acdf455"><td id="?@UI" class=""><strong>Company Name</strong></td><td id="m;ko" class=""><strong>Ticker Symbol</strong></td><td id="}skC" class=""><strong>Key Products</strong></td></tr></div><div style="display:contents" dir="ltr"><tr id="2def783e-5f9e-8053-bccc-d016fcbd25c0"><td id="?@UI" class=""><strong>Eaagads Limited</strong></td><td id="m;ko" class=""><code>EGAD</code></td><td id="}skC" class="">Coffee</td></tr></div><div style="display:contents" dir="ltr"><tr id="2def783e-5f9e-8094-8b24-da20af781517"><td id="?@UI" class=""><strong>Kakuzi Plc</strong></td><td id="m;ko" class=""><code>KUKZ</code></td><td id="}skC" class="">Avocados, Macadamia, Tea, Livestock</td></tr></div><div style="display:contents" dir="ltr"><tr id="2def783e-5f9e-806e-91ee-f284801b470d"><td id="?@UI" class=""><strong>Kapchorua Tea Kenya Plc</strong></td><td id="m;ko" class=""><code>KAPC</code></td><td id="}skC" class="">Tea</td></tr></div><div style="display:contents" dir="ltr"><tr id="2def783e-5f9e-808f-8d32-f33f6d28f472"><td id="?@UI" class=""><strong>The Limuru Tea Co. Plc</strong></td><td id="m;ko" class=""><code>LIMT</code></td><td id="}skC" class="">Tea</td></tr></div><div style="display:contents" dir="ltr"><tr id="2def783e-5f9e-80f3-a553-e1443592ab2f"><td id="?@UI" class=""><strong>Sasini Plc</strong></td><td id="m;ko" class=""><code>SASN</code></td><td id="}skC" class="">Tea, Coffee, Avocados, Macadamia</td></tr></div><div style="display:contents" dir="ltr"><tr id="2def783e-5f9e-80e3-85be-fcc50b13a090"><td id="?@UI" class=""><strong>Williamson Tea Kenya Plc</strong></td><td id="m;ko" class=""><code>WTK</code></td><td id="}skC" class="">Tea</td></tr></div></tbody></table></div><div style="display:contents" dir="ltr"><figure id="2def783e-5f9e-80ba-a429-f9b986ce863d" class="image"><a href="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%2020.png"><img style="width:1426.921875px" src="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%2020.png"/></a></figure></div><div style="display:contents" dir="auto"><h3 id="2def783e-5f9e-80a7-b6f9-f87447402834" class="">Agricultural Sector Stocks Prices</h3></div><div style="display:contents" dir="ltr"><figure id="2def783e-5f9e-8028-bd8e-ee101b1f3449" class="image"><a href="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%2021.png"><img style="width:1426.984375px" src="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%2021.png"/></a></figure></div><div style="display:contents" dir="auto"><h3 id="2def783e-5f9e-804f-91b1-edbdd043744a" class="">a).Limuru Tea Co.plc (LIMT)</h3></div><div style="display:contents" dir="ltr"><figure id="2def783e-5f9e-80f1-8b5a-e1c75cb30dd5" class="image"><a href="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%2022.png"><img style="width:1426.984375px" src="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%2022.png"/></a></figure></div><div style="display:contents" dir="auto"><h1 id="2def783e-5f9e-80fe-bc2e-ca81aa53a6c0" class="">Insights</h1></div><div style="display:contents" dir="auto"><h3 id="2def783e-5f9e-8073-9d47-fa7e693b0f05" class="">1. Extreme Illiquidity (The &quot;Flat&quot; Lines)</h3></div><div style="display:contents" dir="auto"><p id="2def783e-5f9e-80f6-9b64-eefda718cf2c" class="">The long horizontal stretches at <strong>KES 380</strong> and <strong>KES 365</strong> indicate that no trades were occurring during those periods.</p></div><div style="display:contents" dir="auto"><ul id="2def783e-5f9e-8081-b8d4-c75cba8c78ac" class="bulleted-list"><li style="list-style-type:disc"><strong>Low Float:</strong> LIMT has a very small number of issued shares (only <strong>2.4 million</strong>) compared to other NSE firms.</li></ul></div><div style="display:contents" dir="auto"><ul id="2def783e-5f9e-80d3-82f9-c50742e15e3d" class="bulleted-list"><li style="list-style-type:disc"><strong>Concentrated Ownership:</strong> A majority of the company is owned by a single institutional investor, leaving very few shares available for public trading.</li></ul></div><div style="display:contents" dir="auto"><ul id="2def783e-5f9e-80e1-9b91-fa378bf6612f" class="bulleted-list"><li style="list-style-type:disc"><strong>Impact:</strong> Because there are so few buyers and sellers, the price only updates when a rare transaction occurs. This makes it difficult for investors to enter or exit a position quickly without significantly moving the price.</li></ul></div><div style="display:contents" dir="auto"><h1 id="2def783e-5f9e-8099-b664-dddf7af5b5ab" class="">Why is the stock price still high even after the flat drop in the prices ???</h1></div><div style="display:contents" dir="auto"><h3 id="2def783e-5f9e-8068-9adf-f369f7dafefd" class="">High Nominal Value (The &quot;Sticker Price&quot;)</h3></div><div style="display:contents" dir="auto"><p id="2def783e-5f9e-8073-829b-dd02eb090d9f" class="">Stock prices are often high because of how many &quot;slices&quot; the company was cut into when it started.</p></div><div style="display:contents" dir="auto"><ul id="2def783e-5f9e-8097-a2c1-d5a0eb098a67" class="bulleted-list"><li style="list-style-type:disc"><strong>Low Share Count:</strong> Limuru Tea has only <strong>2.4 million shares</strong> in total. For comparison, Safaricom has 40 billion. When a company has very few shares, each individual share must represent a larger piece of the company, leading to a much higher price per share.</li></ul></div><div style="display:contents" dir="auto"><ul id="2def783e-5f9e-807e-9d07-d85d030f5114" class="bulleted-list"><li style="list-style-type:disc"><strong>Par Value:</strong> LIMT shares have a par value of <strong>KES 20.00</strong>, which is much higher than many other NSE stocks (like Sasini at KES 1.00 or Eaagads at KES 1.25).</li></ul></div><div style="display:contents" dir="auto"><h3 id="2def783e-5f9e-803f-9efc-e55022f56072" class="">LIMT Market Volatility</h3></div><div style="display:contents" dir="ltr"><figure id="2def783e-5f9e-805c-82c5-e85f127f0e54" class="image"><a href="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%2023.png"><img style="width:1426.984375px" src="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%2023.png"/></a></figure></div><div style="display:contents" dir="auto"><h3 id="2def783e-5f9e-8064-bd05-dd16df3dd608" class="">Why Volatility is  Almost &quot;Zero&quot;</h3></div><div style="display:contents" dir="auto"><p id="2def783e-5f9e-80d7-8db3-d97476240199" class="">Your analysis correctly identified the lowest volatility possible. This happens because of <strong>extreme illiquidity</strong>:</p></div><div style="display:contents" dir="auto"><ul id="2def783e-5f9e-80f0-90fe-d377cf82d819" class="bulleted-list"><li style="list-style-type:disc"><strong>No Trading Activity:</strong> On most days, <strong>zero shares</strong> of LIMT are traded at the NSE. If no one buys or sells, the chart just draws a straight line from the last price.</li></ul></div><div style="display:contents" dir="auto"><ul id="2def783e-5f9e-8020-931a-f801018df4db" class="bulleted-list"><li style="list-style-type:disc"><strong>Locked-Up Ownership:</strong> Over <strong>52%</strong> of the company is owned by a single large entity (currently transitioning from Lipton to B Commodities). Since the majority owner isn&#x27;t selling and retail investors can&#x27;t afford the high price, the stock just &quot;sits&quot; there.</li></ul></div><div style="display:contents" dir="auto"><h1 id="2def783e-5f9e-8089-be83-eed5dcd46665" class="">4.Sector Dominance In The NSE</h1></div><div style="display:contents" dir="auto"><p id="2def783e-5f9e-80e2-b482-e7944b2a26e7" class=""><strong><span style="border-bottom:0.05em solid">Methodology: How it was Calculated</span></strong><br/>&quot;Dominance&quot; in a stock exchange is not measured by the number of companies or the stock price alone, but by <strong>Market Capitalization</strong>. The following logic was applied in the R script:<strong><br/></strong><strong><span style="border-bottom:0.05em solid">Data Cleaning</span></strong><br/>We extracted the <code>latest_price</code> for each ticker using the <code>tail(n=1)</code> function. This ensures the report reflects current market valuations rather than historical averages.<strong><br/></strong><strong><span style="border-bottom:0.05em solid">The Weighted Formula</span></strong><br/>To find the true &quot;size&quot; of a sector, we used the formula:</p></div><div style="display:contents" dir="auto"><p id="2def783e-5f9e-8037-95bf-ec6d0086f8de" class=""><br/><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><span data-token-index="0" contenteditable="false" class="notion-text-equation-token" style="user-select:all;-webkit-user-select:all;-moz-user-select:all"><span></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>Market Capitalization</mtext><mo>=</mo><mtext>Day Price</mtext><mo>×</mo><mtext>Shares Outstanding</mtext></mrow><annotation encoding="application/x-tex">\text{Market Capitalization} = \text{Day Price} \times \text{Shares Outstanding}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">Market Capitalization</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">Day Price</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">Shares Outstanding</span></span></span></span></span></span><span>﻿</span></span><br/><br/>This step is critical because it corrects for price illusions. For example, while Limuru Tea (LIMT) has a high price of KES 380-460, its small share count (2.4M) results in a low market cap. Conversely, Equity Group (EQTY) has a lower price but billions of shares, making it a market giant.</p></div><div style="display:contents" dir="ltr"><figure id="2def783e-5f9e-8007-8cbd-cac4617d5071" class="image"><a href="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%2024.png"><img style="width:1426.984375px" src="Nairobi%20Securities%20Exchange(NSE%202024)%20Data%20Analyti/image%2024.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="2def783e-5f9e-80bc-9621-fe0c478928e5" class="">
+</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
